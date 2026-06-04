@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AALA Patient Data Check</title>
+    <link href="aala.css" rel="stylesheet">
+    <script defer src="popup.js"></script>
+  </head>
+  <body>
+    <div class="aala-shell">
+      <header class="command-surface">
+        <section class="hero-card" aria-label="AALA Command Center">
+          <img class="brand-mark" src="images/icon128.png" alt="">
+          <p class="eyebrow">AALA SYSTEM</p>
+          <h1>AALA Command Center</h1>
+          <p class="hero-copy">Secure clinical access for patient-data checks, routine medication review, diagnoses, and visit context.</p>
+          <div class="pill-row" aria-label="Clinical scope">
+            <span>CLINICAL DASHBOARD</span>
+            <span>WARD SCOPED</span>
+            <span>LIVE ACTIVITY</span>
+          </div>
+        </section>
+
+        <section class="control-card" aria-label="Patient Data Check">
+          <p class="eyebrow centered">AALA SYSTEM</p>
+          <h2>Patient Data Check</h2>
+          <div class="status-panel" id="statusPanel">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Awaiting active chart.</span>
+          </div>
+          <div class="button-row">
+            <button id="refreshButton" type="button">Check Active Patient</button>
+            <button id="copyReportButton" type="button" disabled>Copy Report</button>
+            <button id="copyButton" type="button" disabled>Copy JSON</button>
+            <button id="downloadButton" type="button" disabled>Download</button>
+            <button id="clearButton" type="button" disabled>Clear</button>
+          </div>
+          <p class="security-note">AUTHORIZED VERIFICATION ONLY. DATA IS READ FROM THE ACTIVE TAB AND IS NOT SENT ANYWHERE.</p>
+        </section>
+      </header>
+
+      <main class="data-board" aria-live="polite">
+        <section class="patient-strip">
+          <div>
+            <p class="section-kicker">CURRENT PATIENT</p>
+            <h3 id="patientName">No patient selected</h3>
+          </div>
+          <div class="patient-meta" id="patientMeta"></div>
+        </section>
+
+        <section class="metric-grid" aria-label="Patient summary counts">
+          <article>
+            <span id="routineCount">0</span>
+            <p>Routine meds</p>
+          </article>
+          <article>
+            <span id="mostUsedCount">0</span>
+            <p>Mostly used meds</p>
+          </article>
+          <article>
+            <span id="diagnosisCount">0</span>
+            <p>Diagnoses</p>
+          </article>
+          <article>
+            <span id="seenAtCount">0</span>
+            <p>Seen at</p>
+          </article>
+        </section>
+
+        <section class="result-grid">
+          <article class="result-card">
+            <div class="card-heading">
+              <p class="section-kicker">MEDICATIONS</p>
+              <h3>Routine</h3>
+            </div>
+            <div id="routineList" class="item-list empty">No routine medication found in the visible chart.</div>
+          </article>
+
+          <article class="result-card">
+            <div class="card-heading">
+              <p class="section-kicker">MEDICATIONS</p>
+              <h3>Mostly Used</h3>
+            </div>
+            <div id="mostUsedList" class="item-list empty">No medication usage pattern found in the visible chart.</div>
+          </article>
+
+          <article class="result-card">
+            <div class="card-heading">
+              <p class="section-kicker">CLINICAL</p>
+              <h3>Diagnosis</h3>
+            </div>
+            <div id="diagnosisList" class="item-list empty">No diagnosis found in the visible chart.</div>
+          </article>
+
+          <article class="result-card">
+            <div class="card-heading">
+              <p class="section-kicker">EPISODES</p>
+              <h3>Where Seen</h3>
+            </div>
+            <div id="seenAtList" class="item-list empty">No visit location found in the visible chart.</div>
+          </article>
+        </section>
+
+        <section class="source-card">
+          <div>
+            <p class="section-kicker">SOURCE</p>
+            <p id="sourceText">No page checked yet.</p>
+          </div>
+          <div id="warningList" class="warning-list"></div>
+        </section>
+
+        <section class="report-card">
+          <div class="card-heading">
+            <p class="section-kicker">REVIEW</p>
+            <h3>Clinical Data Check</h3>
+          </div>
+          <pre id="reportPreview">No active patient check yet.</pre>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
